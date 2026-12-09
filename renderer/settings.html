@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>IA Live — Réglages</title>
+    <style>
+      :root {
+        --bg: #16171c;
+        --panel: #1f2027;
+        --text: #ecedf1;
+        --muted: #9a9caa;
+        --border: #30323b;
+        --accent: #d97757;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 20px 24px 28px;
+        background: var(--bg);
+        color: var(--text);
+        font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 22px 0 8px; }
+      p.sub { color: var(--muted); margin: 0 0 8px; }
+      label { display: block; margin: 10px 0 4px; font-weight: 500; }
+      small { color: var(--muted); display: block; margin-top: 3px; }
+      input[type='text'], select, textarea {
+        width: 100%;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 9px;
+        font: inherit;
+      }
+      textarea { min-height: 90px; resize: vertical; }
+      .row { display: flex; gap: 12px; }
+      .row > div { flex: 1; }
+      .check { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-weight: 500; }
+      footer { display: flex; gap: 10px; align-items: center; margin-top: 22px; }
+      button {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #saved { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <h1>Réglages</h1>
+    <p class="sub">Cette fenêtre est elle aussi invisible au partage d'écran.</p>
+
+    <h2>Claude (ton abonnement)</h2>
+    <div class="row">
+      <div>
+        <label for="model">Modèle</label>
+        <select id="model">
+          <option value="sonnet">Sonnet — rapide et précis (recommandé)</option>
+          <option value="haiku">Haiku — le plus rapide</option>
+          <option value="opus">Opus — le plus intelligent, plus lent</option>
+        </select>
+      </div>
+      <div>
+        <label for="effort">Réflexion</label>
+        <select id="effort">
+          <option value="low">Faible — réponse la plus rapide</option>
+          <option value="medium">Moyenne</option>
+          <option value="high">Élevée — plus lente</option>
+        </select>
+      </div>
+    </div>
+    <label for="answerLanguage">Langue des réponses</label>
+    <input id="answerLanguage" type="text" />
+
+    <h2>Audio & transcription</h2>
+    <div class="row">
+      <div>
+        <label for="audioSource">Source audio</label>
+        <select id="audioSource">
+          <option value="system">Son de la visio (audio système du Mac)</option>
+          <option value="both">Son de la visio + mon micro</option>
+          <option value="mic">Micro uniquement</option>
+          <option value="device">Périphérique d'entrée (ex. BlackHole)</option>
+        </select>
+      </div>
+      <div>
+        <label for="inputDeviceId">Périphérique</label>
+        <select id="inputDeviceId"></select>
+        <small>Utilisé pour « Micro » et « Périphérique ».</small>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="whisperModel">Modèle de transcription (local)</label>
+        <select id="whisperModel">
+          <option value="Xenova/whisper-base">Whisper base — rapide</option>
+          <option value="Xenova/whisper-small">Whisper small — plus précis (recommandé)</option>
+        </select>
+      </div>
+      <div>
+        <label for="language">Langue parlée</label>
+        <select id="language">
+          <option value="french">Français</option>
+          <option value="english">Anglais</option>
+          <option value="spanish">Espagnol</option>
+          <option value="german">Allemand</option>
+        </select>
+      </div>
+    </div>
+    <label for="vadThreshold">Sensibilité de détection de voix</label>
+    <input id="vadThreshold" type="text" />
+    <small>0.008 = très sensible, 0.02 = ignore les bruits faibles.</small>
+
+    <h2>Comportement</h2>
+    <label class="check"><input id="autoAnswer" type="checkbox" /> Répondre automatiquement aux questions détectées</label>
+    <label for="opacity">Opacité de l'overlay (0.3 – 1)</label>
+    <input id="opacity" type="text" />
+
+    <h2>Contexte pour Claude</h2>
+    <label for="profile">Mon profil / CV</label>
+    <textarea id="profile" placeholder="Colle ton CV, ton parcours, tes projets clés…"></textarea>
+    <label for="jobDescription">Le poste / le contexte de l'entretien</label>
+    <textarea id="jobDescription" placeholder="Colle l'offre d'emploi, l'entreprise, le type d'entretien…"></textarea>
+    <label for="extraInstructions">Consignes supplémentaires</label>
+    <textarea id="extraInstructions" placeholder="Ex. : réponses avec la méthode STAR, tutoiement, ton décontracté…"></textarea>
+
+    <footer>
+      <button id="save">Enregistrer</button>
+      <span id="saved"></span>
+    </footer>
+
+    <script type="module" src="settings.js"></script>
+  </body>
+</html>

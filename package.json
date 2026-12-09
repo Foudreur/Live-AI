@@ -1,0 +1,44 @@
+{
+  "name": "ia-live",
+  "productName": "IA Live",
+  "version": "0.1.0",
+  "description": "Assistant overlay invisible au partage d'écran : écoute la visio, transcrit en local et répond avec Claude (abonnement Claude, sans clé API).",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "login": "node scripts/login.js",
+    "build:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.337",
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "local.ialive.app",
+    "productName": "IA Live",
+    "files": ["**/*", "!README.md", "!.github/**", "!dist/**", "!smoke-*/**", "!scripts/**"],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**",
+      "node_modules/@anthropic-ai/**"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": ["dmg"],
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSMicrophoneUsageDescription": "IA Live écoute la conversation pour transcrire les questions.",
+        "NSAudioCaptureUsageDescription": "IA Live capte le son de la visio pour transcrire les questions.",
+        "NSScreenCaptureUsageDescription": "IA Live capte le son système et peut analyser l'écran à ta demande."
+      }
+    }
+  }
+}

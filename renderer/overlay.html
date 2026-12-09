@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:"
+    />
+    <title>IA Live</title>
+    <link rel="stylesheet" href="overlay.css" />
+  </head>
+  <body>
+    <div id="panel">
+      <header id="bar">
+        <span id="dot" title="Écoute"></span>
+        <span id="brand">IA Live</span>
+        <span id="status">Démarrage…</span>
+        <nav>
+          <button id="btn-listen" title="Écoute on/off (⌃⌥L)">🎙</button>
+          <button id="btn-answer" title="Répondre maintenant (⌃⌥↩)">⚡</button>
+          <button id="btn-screen" title="Analyser l'écran (⌃⌥S)">📸</button>
+          <button id="btn-settings" title="Réglages (⌃⌥,)">⚙</button>
+          <button id="btn-hide" title="Masquer (⌃⌥Espace)">—</button>
+          <button id="btn-quit" title="Quitter">✕</button>
+        </nav>
+      </header>
+
+      <section id="answer-wrap">
+        <div id="question"></div>
+        <div id="answer">
+          <p class="hint">
+            Lance l'écoute avec <kbd>⌃⌥L</kbd>. Quand l'interlocuteur pose une question, la réponse s'affiche ici.
+            <br />Sinon : <kbd>⌃⌥↩</kbd> pour répondre maintenant, <kbd>⌃⌥S</kbd> pour analyser l'écran,
+            <kbd>⌃⌥T</kbd> pour taper une question.
+          </p>
+        </div>
+      </section>
+
+      <form id="ask-form" hidden>
+        <input id="ask-input" type="text" placeholder="Tape ta question puis Entrée (Échap pour annuler)" autocomplete="off" />
+      </form>
+
+      <details id="transcript-wrap">
+        <summary>Transcription</summary>
+        <div id="transcript"></div>
+      </details>
+    </div>
+    <script type="module" src="overlay.js"></script>
+  </body>
+</html>
